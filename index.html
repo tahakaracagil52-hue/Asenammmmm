@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taha & Asena ✨</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffe3ec, #ffb3c6);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* Giriş Ekranı */
+        .login-container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 35px 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(255, 122, 158, 0.3);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            border: 3px solid #ff85a1;
+            position: absolute;
+            z-index: 10;
+        }
+
+        h2 { color: #ff477e; margin-bottom: 10px; font-size: 24px; }
+        .hint { color: #ff758f; font-size: 15px; margin-bottom: 20px; font-style: italic; font-weight: bold; }
+        
+        input[type="password"] {
+            width: 80%;
+            padding: 12px;
+            border: 2px solid #ffb3c6;
+            border-radius: 25px;
+            outline: none;
+            text-align: center;
+            font-size: 18px;
+            color: #ff477e;
+            letter-spacing: 5px;
+        }
+
+        .login-btn {
+            background-color: #ff477e;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            margin-top: 15px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .login-btn:hover { background-color: #ff1f5a; transform: scale(1.05); }
+        .error-msg { color: #d90429; font-size: 14px; margin-top: 15px; display: none; line-height: 1.4; font-weight: bold; }
+
+        /* Ana İçerik Alanı */
+        .main-content {
+            display: none;
+            max-width: 600px;
+            width: 92%;
+            background: rgba(255, 255, 255, 0.96);
+            padding: 30px 15px;
+            border-radius: 30px;
+            border: 4px dashed #ff477e;
+            box-shadow: 0 15px 35px rgba(255, 71, 126, 0.2);
+            margin: 20px auto;
+            animation: fadeIn 1.2s ease-in-out;
+        }
+
+        /* Mektup Kutusu */
+        .letter-box {
+            background: #fff5f7;
+            border: 2px solid #ffb3c6;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 25px;
+            color: #4a4a4a;
+            font-size: 15px;
+            line-height: 1.6;
+            text-align: center;
+            white-space: pre-line;
+            box-shadow: 0 5px 15px rgba(255, 122, 158, 0.1);
+        }
+
+        .section-title {
+            color: #ff477e;
+            font-size: 22px;
+            text-align: center;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px dotted #ffb3c6;
+            padding-bottom: 8px;
+        }
+
+        /* Müzik Butonları */
+        .music-btn-container {
+            background: #fff0f3;
+            border: 2px solid #ffb3c6;
+            border-radius: 15px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .music-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #ff477e;
+            margin-bottom: 10px;
+        }
+
+        .play-button {
+            background-color: #ff477e;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(255, 71, 126, 0.3);
+        }
+
+        .play-button:hover {
+            background-color: #ff1f5a;
+            transform: translateY(-2px);
+        }
+
+        /* Mesajlaşma Köşesi Tasarımı */
+        .chat-container {
+            background: #fff5f7;
+            border: 2px solid #ffb3c6;
+            border-radius: 20px;
+            padding: 15px;
+            margin: 20px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .msg {
+            max-width: 75%;
+            padding: 10px 14px;
+            border-radius: 15px;
+            font-size: 15px;
+            line-height: 1.4;
+            word-wrap: break-word;
+        }
+
+        .msg.asena {
+            background-color: #ffccd5;
+            color: #a31d44;
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+        }
+
+        .msg.taha {
+            background-color: #ff477e;
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+            text-align: left;
+        }
+
+        .chat-date {
+            font-size: 12px;
+            color: #ff758f;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        /* Fotoğraf Alanları (Butonlu Tasarım) */
+        .photo-card {
+            background: white;
+            padding: 20px 15px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(255, 122, 158, 0.15);
+            margin: 25px 0;
+            text-align: center;
+            border: 1px solid #ffe3ec;
+        }
+
+        .view-photo-btn {
+            background: linear-gradient(135deg, #ff758f, #ff477e);
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            display: inline-block;
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 71, 126, 0.3);
+        }
+
+        .view-photo-btn:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #ff477e, #ff1f5a);
+        }
+
+        .photo-desc {
+            margin-top: 15px;
+            color: #4a4a4a;
+            font-size: 15px;
+            line-height: 1.6;
+            padding: 0 10px;
+        }
+
+        .signature {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #ff1f5a;
+            font-style: italic;
+        }
+
+        /* Kalp Efektleri */
+        .heart-particles {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 1; display: none;
+        }
+        .particle {
+            position: absolute; color: rgba(255, 71, 126, 0.6);
+            font-size: 20px; animation: floatUp 4s linear infinite;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="heart-particles" id="heartContainer"></div>
+
+    <!-- 1. ADIM: SADE GİRİŞ EKRANI -->
+    <div class="login-container" id="loginBox">
+        <h2>💖 Hoş Geldin Asena'm 💖</h2>
+        <p class="hint">İpucu: Sevgili olduğumuz tarih (GGAAYY) 🗓️</p>
+        <input type="password" id="passwordInput" placeholder="******" maxlength="6">
+        <br>
+        <button class="login-btn" onclick="checkPassword()">Sürprizi Aç ✨</button>
+        <p class="error-msg" id="errorMsg">Güzelim bir daha dene, eğer tekrar yanlış olursa seni ısırmak zorunda kalacağım :)</p>
+    </div>
+
+    <!-- 2. ADIM: METİN VE DİĞER TÜM İÇERİKLER -->
+    <div class="main-content" id="mainBox">
+        
+        <!-- MEKTUP -->
+        <div class="letter-box">
+            <div style="font-size: 35px; margin-bottom: 5px;">💖</div>
+            <h3 style="color: #ff477e; margin: 0 0 15px 0; font-size: 22px;">İyi Ki Varsın Asena'm</h3>Her ilişkide bazen bulutlar kaplar gökyüzünü, biz de minik bir fırtına yaşadık belki... Ama senin o kocaman, güzel kalbinle beni affetmen dünyadaki en değerli hediye oldu benim için.
+
+Beni affettiğin, ellerimi bırakmadığın ve aşkımıza her şeye rağmen sıkı sıkı sarıldığın için sana çok teşekkür ederim sevgilim.
+
+Seninle kavga etmeyi bile, başkasıyla gülmeye değişmem. Dünyanın en tatlı, en anlayışlı, en ponçik Asena'sına sahip olduğumu bana bir kez daha hatırlattın. Kalbini birazcık bile kırdıysam özür dilerim, seni kıran o bulutları dağıtıp gökyüzümüzü hep pembeye boyayacağım söz veriyorum.
+
+28.10.2025'ten beri attığım her adım seninle güzel. Hayatımın en güzel detayı, iyi ki varsın...
+Seni her şeyden çok seven sevgilin... 🌸
+        </div>
+        
+        <!-- ŞARKI 1: DUMAN - ELLERİ ELLERİME -->
+        <div class="section-title">🎵 En Sevdiğimiz Şarkı</div>
+        <div class="music-btn-container">
+            <div class="music-title">Duman - Elleri Ellerime</div>
+            <a href="https://youtu.be/SdmaCTEhcoU?si=qSTwYU6KoShHZcVk" target="_blank" class="play-button">▶ Şarkıyı Dinle</a>
+        </div>
+        <div style="text-align: center; font-weight: bold; color: #ff1f5a; font-size: 16px; margin-bottom: 20px;">
+            "Tüm mesafelere rağmen ellerin ellerime :)"
+        </div>
+
+        <!-- DİYALOG 1: HANGİ ŞARKI -->
+        <div class="chat-container">
+            <div class="msg asena">Bana bu şarkı gibi hissettiriyorsun</div>
+            <div class="msg taha">hangi şarkı?</div>
+        </div>
+
+        <!-- ŞARKI 2: KAZILI KUYUM -->
+        <div class="music-btn-container">
+            <div class="music-title">Yüzyüzeyken Konuşuruz - Kazılı Kuyum</div>
+            <a href="https://youtu.be/lkcftEx5WJ4?si=s3qgFACnjMPFqfdj" target="_blank" class="play-button">▶ Şarkıyı Dinle</a>
+        </div>
+
+
+        <!-- DİYALOG 2: İLK SEVGİLİ OLDUĞUMUZ GÜN -->
+        <div class="section-title">💬 İlk Sevgili Olduğumuz Günün Mesajları</div>
+        <div class="chat-date">Tarih: 28.10.25 <br> "Yaşamaya yeniden başladığım tarih..."</div>
+        
+        <div class="chat-container">
+            <div class="msg taha">Ne yapıyorsun</div>
+            <div class="msg asena">Çilekli süt içiyorum</div>
+            <div class="msg taha">BEN İÇİREYİM Mİ??<br>ÖHM pardon klavye sıkıntılı</div>
+            <div class="msg asena">bilerek yaptığını biliyorum:)</div>
+            <div class="msg taha">OF YA</div>
+            <div class="msg asena">Ama ben çıkma teklifi almadım</div>
+            <div class="msg taha">BENİM SEVGİLİM OLUR MUSUN?</div>
+            <div class="msg asena">Duygun karşılıklı</div>
+            <div class="msg taha">DUYGU KİM ŞEY YANİ ELHAMDÜLİLLAH</div>
+        </div>
+
+
+        <!-- DİYALOG 3: AİLEN BİLİYOR MU -->
+        <div class="chat-date" style="margin-top: 25px;">Birkaç gün sonra...</div>
+        <div class="chat-container">
+            <div class="msg taha">Ailen biliyor mu?</div>
+            <div class="msg asena">Evet daha biz arkadaşken bile biliyorlardı sonra da sevgili olduğumuzu söyledim</div>
+            <div class="msg taha">NE DEDİN SEN</div>
+            <div class="msg asena">TEPKİYE BAK AJAJAHAJAJ</div>
+            <div class="msg taha">Ne dediler?</div>
+            <div class="msg asena">Annem üzerse haber et dedi Babam saygılı çocukmuş sen seviyorsan sıkıntı yok dedi</div>
+            <div class="msg taha">Saygılı çocuk 😎</div>
+        </div>
+
+
+        <!-- TIKTOK REPOST SÜRPRİZİ -->
+        <div class="section-title">📱 Profilimin En Güzel Köşesi</div>
+        <div class="photo-card">
+            <a href="https://ibb.co/qbSM0R8" target="_blank" class="view-photo-btn">📸 Fotoğrafı Gör ✨</a>
+            <div class="photo-desc">
+                Sana yaptığım bu sürprizi, profilime adını harf harf işlediğim o anları buraya eklemesem olmazdı... "Huzur bulduğun yere git dediler, müsaitsin değil mi?" ve "Validenin bildiği ilk ve tek kız ile..." videoları benim sana olan bağlılığımın, seninle kurmak istediğim o güzel geleceğin en net kanıtı sevgilim. Değer verip el üstünde tutulmayı sonuna kadar hak ediyorsun ve bizim geleceğimiz de tam olarak böyle el üstünde, aşk dolu olacak. 💖✨
+            </div>
+        </div>
+
+
+        <!-- FOTOĞRAF 1: ÇOCUKLUK FOTOĞRAFI -->
+        <div class="section-title">📸 Geçmişten Geleceğe Biz</div>
+        <div class="photo-card">
+            <a href="https://ibb.co/cSc5VZnz" target="_blank" class="view-photo-btn">📸 Fotoğrafı Gör ❤️</a>
+            <div class="photo-desc">
+                Bak sevgilim, yapay zekanın çocukluğumuzu canlandırdığı bu fotoğraf aslında kaderimizin ne kadar güzel bir kanıtı... Biz birbirimiz için yaratılmışız. Ruhumuzun ta o masum çocukluk yıllarında bile birbirine böyle içten sarılmak istediğini hissetmek o kadar büyülü ki. Zaman değişse de, büyüyüp fırtınalardan geçsek de, sığınacağım en güvenli liman hep senin bu sıcacık sarılışın olacak. ❤️
+            </div>
+        </div>
+
+
+        <!-- FOTOĞRAF 2: MOTİVASYON FOTOĞRAFI -->
+        <div class="section-title">💋 Benim En Büyük Motivasyonum</div>
+        <div class="photo-card">
+            <a href="https://ibb.co/HDZR13yg" target="_blank" class="view-photo-btn">📸 Fotoğrafı Gör 🥰</a>
+            <div class="photo-desc">
+                Sınav öncesi bana gönderdiğin bu öpücüklü fotoğraf hayatımda aldığım en güzel, en anlamlı güç desteğiydi. Dünyanın en zor sınavı bile olsa, senin şu tatlı desteğin ve varlığın karşımda dururken benim başaramayacağım hiçbir şey yok. Hayatıma kattığın tüm bu ince düşüncelerin, beni her anında özel hissettirdiğin ve o güzel motivasyonun için sana tüm kalbimle teşekkür ederim sevgilim. Sen benim her başarımın arkasındaki gizli gücümsün. 🥰
+            </div>
+        </div>
+
+
+        <div class="signature">Seni her şeyden çok seven sevgilin Taha... 🌸</div>
+    </div>
+
+    <script>
+        function checkPassword() {
+            const input = document.getElementById('passwordInput').value;
+            const correctPassword = "281025"; 
+
+            if (input === correctPassword) {
+                document.getElementById('loginBox').style.display = 'none';
+                document.getElementById('mainBox').style.display = 'block';
+                document.getElementById('heartContainer').style.display = 'block';
+                
+                document.body.style.display = 'block';
+                document.body.style.overflowY = 'auto';
+                
+                createHearts();
+            } else {
+                document.getElementById('errorMsg').style.display = 'block';
+                document.getElementById('passwordInput').value = '';
+            }
+        }
+
+        function createHearts() {
+            const container = document.getElementById('heartContainer');
+            const heartShapes = ['❤️', '💖', '💝', '💕', '🌸'];
+            
+            setInterval(() => {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.innerText = heartShapes[Math.floor(Math.random() * heartShapes.length)];
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                particle.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                
+                container.appendChild(particle);
+                
+                setTimeout(() => { particle.remove(); }, 5000);
+            }, 400);
+        }
+    </script>
+</body>
+</html>
